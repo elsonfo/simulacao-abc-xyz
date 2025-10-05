@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulação ABC · XYZ — Inventário</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Simulação ABC · XYZ — Inventário</h1>
+    <p class="subtitle">Upload CSV (código,descrição,preçoUnit,mes1..mes12) • Ajuste limites • Exportar resultados</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="upload">
+        <label class="btn">Selecionar CSV
+          <input id="fileInput" type="file" accept=".csv" />
+        </label>
+        <button id="pasteBtn" class="btn outline">Colar CSV</button>
+        <button id="loadSample" class="btn outline">Carregar exemplo</button>
+      </div>
+
+      <div class="params">
+        <label>Limite A (%) <input id="limitA" type="number" value="80" min="0" max="100" /> </label>
+        <label>Limite B (%) <input id="limitB" type="number" value="95" min="0" max="100" /> </label>
+        <label>CV X máximo <input id="cvX" type="number" value="0.30" step="0.01" /></label>
+        <label>CV Y máximo <input id="cvY" type="number" value="0.70" step="0.01" /></label>
+        <button id="recalc" class="btn primary">Recalcular</button>
+        <button id="exportBtn" class="btn">Exportar CSV</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="left">
+        <div class="chart-card">
+          <canvas id="paretoChart" height="240"></canvas>
+        </div>
+
+        <div class="table-card">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Qtd Anual</th>
+                <th>Valor Anual</th>
+                <th>% Valor</th>
+                <th>% Acum.</th>
+                <th>ABC</th>
+                <th>CV</th>
+                <th>XYZ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="right">
+        <h3>Notas rápidas</h3>
+        <ul>
+          <li>Formato CSV: <code>code,description,unitPrice,m1,m2,...,m12</code></li>
+          <li>Exemplo e modelo disponíveis com o botão <strong>Carregar exemplo</strong>.</li>
+          <li>Use <em>Recalcular</em> sempre que ajustar limites.</li>
+        </ul>
+
+        <h4>Colar CSV</h4>
+        <textarea id="pasteArea" placeholder="Cole aqui o conteúdo CSV e clique fora (ou ESC)"></textarea>
+
+        <div class="legend">
+          <div><span class="tag a">A</span> Alto valor</div>
+          <div><span class="tag b">B</span> Médio</div>
+          <div><span class="tag c">C</span> Baixo</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <small>Desenvolvido para simulação educacional — VS Code / navegador</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
